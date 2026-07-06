@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, ui-sans-serif, sans-serif;
+  background: #0b0f19;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #5b6cff;
+  color: #fff;
+}
+
+/* thin, unobtrusive scrollbar for the app chrome */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+  background-clip: padding-box;
+}
+
+/* visible, on-brand focus ring for keyboard users, without adding rings to
+   every mouse click */
+:focus-visible {
+  outline: 2px solid #7c8bff;
+  outline-offset: 2px;
+}
+
+/* smooth scrolling for in-page anchor jumps */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Give every clickable control a light, tactile feel app-wide, without
+   having to hand-edit every button className in the two builders. */
+button:not(:disabled),
+[role="button"]:not(:disabled),
+a {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease, filter 160ms ease, opacity 160ms ease;
+}
+button:not(:disabled):hover,
+[role="button"]:not(:disabled):hover {
+  filter: brightness(1.04);
+}
+button:not(:disabled):active,
+[role="button"]:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* Reusable utility classes the app can opt into for extra flourish */
+.gradient-text {
+  background-image: linear-gradient(90deg, #7c8bff, #a78bfa, #7c8bff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease infinite;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hover-lift {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+.shimmer-skeleton {
+  background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.24) 37%, rgba(148,163,184,0.12) 63%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* animated mesh-gradient background used behind the app chrome */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mesh-bg::before,
+.mesh-bg::after {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+.mesh-bg::before {
+  top: -20%;
+  left: -10%;
+  background: radial-gradient(circle, #5b6cff, transparent 70%);
+  animation: drift 18s ease-in-out infinite;
+}
+.mesh-bg::after {
+  bottom: -25%;
+  right: -10%;
+  background: radial-gradient(circle, #a78bfa, transparent 70%);
+  animation: drift 22s ease-in-out infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles so "Print / PDF" doesn't cut the preview off mid-page */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .export-root,
+  .export-root * {
+    visibility: visible;
+  }
+  .export-root {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
